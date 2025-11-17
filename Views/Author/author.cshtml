@@ -1,0 +1,14 @@
+@{
+    Author author = Model.author;
+    List<Blog> blogs = Model.blogs;
+}
+<h1>@author.Name</h1>
+<p>@author.Email</p>
+<p>@author.Tel</p>
+<ul>
+    @foreach(var blog in blogs){
+        <li>
+            <a href=@($"/blogs/{blog.Id}")>@blog.Title</a>
+        </li>
+    }
+</ul>

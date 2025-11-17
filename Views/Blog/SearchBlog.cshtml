@@ -1,0 +1,16 @@
+<h1>Search Blog</h1>
+<search></search>
+<form action="/blogs/search" method="get" style="display: grid;">
+    <label for="blog-title">Search Title:</label>
+    <textarea class="search_textarea" name="Title" id="blog-title" required style="height: 80px;">BLOG TITLE</textarea><br>
+
+    <label for="blog-content">Search Content:</label>
+    <textarea class="search_textarea" name="Content" id="blog-content" required style="height: 80px;">BLOG CONTENT</textarea><br>
+
+    <label for="blog-date">From:</label>
+    <input type="date" name="Date" id="blog-date"><br>
+
+    <label for="blog-enddate">To:</label>
+    <input type="date" name="EndDate" id="blog-enddate"><br>
+    <button type="submit">Submit</button>
+</form>

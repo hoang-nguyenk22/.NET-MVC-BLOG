@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Blog";
+    Blog blog = Model.blog;
+    List<Author> authors = Model.authors;
+}
+<h1>@blog.Title</h1>
+<p>Last reviewed on @blog.Date.ToString("F")</p>
+<ul>
+    @foreach(var author in authors){
+        <li>
+            <a href=@($"/authors/{author.Id}")>@author.Name</a>,
+            @author.Email
+        </li>
+    }
+</ul>
+<p>@blog.Content</p>

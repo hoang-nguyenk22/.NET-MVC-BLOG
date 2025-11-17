@@ -1,0 +1,47 @@
+@{
+    ViewData["Title"] = "Blog Results";
+    int count = Model.count;
+    int pagev0 = Model.page;
+    int limit = Model.limit;
+    List<Blog> blogs = Model.blogs;
+}
+<div style="display: grid; gap: 35px;">
+
+<h1>Total @count Results</h1>
+<span style="font-size: large; font-weight: 600;">Page @pagev0 out of @(count/limit + (count%limit==0?0:1))</span>
+@* <span>
+<span style="font-size: 12px;"><< </span>
+<a name="prev-page" href="" style="font-size: small;">Prev</a>, <a name="next-page" href="" style="font-size: small;">Next</a>
+<span style="font-size: 12px;">>> </span>
+</span> *@
+
+<form action="" style="display: grid; gap: 10px">
+    <input type="number" name="count" value="@count" hidden>
+    <div>
+        <label for="select-page">Select page:</label>
+        <input type="number" name="page" id="select-page" placeholder="@pagev0">
+    </div>
+
+    <div>
+        <label for="select-limit">Select results per page:</label>
+        <input type="number" name="limit" id="select-limit" placeholder="@limit">
+    </div>
+    
+    <div style="display: flex;">
+        <button type="submit" name="prev-page">Prev</button>
+        <button type="submit">Go</button>
+        <button type="submit" name="next-page">Next</button>
+    </div>
+</form>
+<script src="~/js/BlogResult.js" defer></script>
+
+<ul>
+    @foreach(var blog in blogs){
+        <li>
+            <a class="text-dark" href="/blogs/@blog.Id">@blog.Title</a>
+        </li>
+    }
+</ul>
+@* <img src=x onerror=alert('hello')> *@
+</div>
+
